@@ -1,0 +1,185 @@
+{#
+  INHALT DES ARBEITSBLATTS „Die Honigbiene – ein Insekt im Staat“ (NW, Klasse 6, Thema Nutztiere)
+  -----------------------------------------------------------------------------------------------
+  Nur diese Datei (und AB_META in app.py, VARIANTEN in tafel_aufgaben.py) ist themenabhängig.
+
+  Regeln der Vorlage:
+  - Jede Aufgabe ist ein <section class="aufgabe" data-aufgabe="N"> (N = 1, 2, 3 ...).
+  - Eingabefelder bekommen ihre IDs automatisch (Reihenfolge innerhalb der Aufgabe).
+    Daher innerhalb einer Aufgabe die Reihenfolge der Felder nicht mehr ändern,
+    sobald Schüler:innen damit arbeiten.
+  - Text:        <input class="eingabe" type="text">   (kurz: class="eingabe kurz")
+  - Ankreuzen:   <input type="checkbox">
+  - Freitext:    <textarea class="eingabe freitext"></textarea>
+  - Rand rechts mit "Möchte ich vorstellen" und "Ich brauche Hilfe": {{ rand() }}
+
+  Ergänzung dieses ABs (static/js/medien.js, static/css/medien.css):
+  - Zwei Medien-Bühnen AUSSERHALB der Aufgaben: die 3D-Biene „Anatomie in Bewegung“ mit Wischbahn (vor Aufgabe 1)
+    und der Papiertheater-Film „Der Bienenstaat“ (vor Aufgabe 3). Beide enthalten KEINE <input>-Elemente.
+  - Knöpfe in den Aufgaben: <button class="medium-knopf" data-medium-ziel="modell|film" data-befehle='[…]'>.
+  - Die Dateien liegen unter static/medien/ (Modell: npm run build:einfach im Hauptordner; Film: film-bienenstaat/).
+#}
+{% macro rand() %}
+<div class="rand">
+  <label class="vorstellen"><input type="checkbox" data-vorstellen><span>Möchte ich vorstellen<span class="status"></span></span></label>
+  <label class="hilfe"><input type="checkbox" data-hilfe><span>🙋 Ich brauche Hilfe<span class="status"></span></span></label>
+</div>
+{% endmacro %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/medien.css') }}">
+
+<p class="leitfrage"><strong>Leitfrage:</strong> Wie ist eine Honigbiene gebaut, und wie lebt sie in ihrem Staat?
+  Warum ist sie für uns ein wichtiges Nutztier?</p>
+
+<!-- ===== Forscherstation 1: die 3D-Biene ===== -->
+<div class="medium" data-medium="modell">
+  <div class="medium-kopf"><h2>🔬 Forscherstation: die Honigbiene in 3D</h2><span class="medium-stand" aria-live="polite"></span></div>
+  <div class="medium-rahmen">
+    <iframe src="{{ url_for('static', filename='medien/bienenmodell/index.html') }}?embed=1" title="3D-Modell einer Honigbiene" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+  <div class="wischbahn">
+    <p class="wb-text">👆 Wische nach rechts: Die Biene öffnet sich. Nach links: Sie schließt sich wieder.</p>
+    <div class="wb-bahn" role="slider" tabindex="0" aria-label="Biene öffnen und schließen" aria-valuemin="0" aria-valuemax="100">
+      <span class="wb-fuellung" aria-hidden="true"></span><span class="wb-pfeile" aria-hidden="true">› › ›</span><span class="wb-griff" aria-hidden="true">🐝</span>
+    </div>
+    <div class="wb-marken" aria-hidden="true"><span>Außen</span><span>Innen</span><span>Explosion</span></div>
+  </div>
+  <p class="medium-hinweis">Mit einem Finger im Modell drehst du die Biene. Mit zwei Fingern vergrößerst du sie.</p>
+</div>
+
+<!-- ===== Aufgabe 1 ===== -->
+<section class="aufgabe" data-aufgabe="1">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">1</span> Die Biene von außen</h2>
+    <p><strong>Zähle</strong> am 3D-Modell und <strong>trage</strong> die Zahlen ein. <strong>Gib an</strong>, wo Beine und Flügel sitzen.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="modell" data-befehle='[{"mw":"zurueck"},{"mw":"blick","name":"seite"}]'>🧊 Von der Seite ansehen</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="modell" data-befehle='[{"mw":"zurueck"},{"mw":"blick","name":"oben"}]'>🧊 Von oben ansehen</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="modell" data-befehle='[{"mw":"zurueck"},{"mw":"blick","name":"hinten"}]'>🧊 Flügel von hinten ansehen</button>
+    </div>
+    <table class="ab">
+      <tr><th>Frage</th><th>Antwort</th></tr>
+      <tr><td>Wie viele Körperteile hat die Biene?</td><td><input class="eingabe" type="text" inputmode="numeric"></td></tr>
+      <tr><td>Wie viele Beine hat die Biene?</td><td><input class="eingabe" type="text" inputmode="numeric"></td></tr>
+      <tr><td>Wie viele Flügel hat die Biene?</td><td><input class="eingabe" type="text" inputmode="numeric"></td></tr>
+      <tr><td>Wie viele Fühler hat die Biene?</td><td><input class="eingabe" type="text" inputmode="numeric"></td></tr>
+      <tr><td>An welchem Körperteil sitzen Beine und Flügel?</td><td><input class="eingabe" type="text"></td></tr>
+    </table>
+    <p class="hinweis">Tipp: Die drei Körperteile heißen Kopf, Brust und Hinterleib.</p>
+  </div>
+  {{ rand() }}
+</section>
+
+<!-- ===== Aufgabe 2 ===== -->
+<section class="aufgabe" data-aufgabe="2">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">2</span> Der Werkzeugkasten der Biene</h2>
+    <p><strong>Wische</strong> die Biene auf, bis du das Innenleben siehst. <strong>Vervollständige</strong> dann den Text.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="modell" data-befehle='[{"mw":"zurueck"},{"mw":"ansicht","name":"situs"},{"mw":"beschriften","an":true,"teile":["ruessel","honigmagen","flugmuskeln","stachel","pollenkoerbchen"]}]'>🧊 Innenleben mit Namen</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="modell" data-befehle='[{"mw":"zurueck"},{"mw":"ansicht","name":"explosion"},{"mw":"beschriften","an":true}]'>🧊 Explosion mit Namen</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":5},{"mw":"spielen"}]'>🎭 Film: Szene 5 ansehen</button>
+    </div>
+    <p style="line-height:2.3">
+      Mit dem <input class="eingabe luecke" type="text"> saugt die Biene Nektar aus der Blüte.
+      Den Nektar trägt sie im <input class="eingabe luecke" type="text"> nach Hause.
+      Den Pollen sammelt sie im <input class="eingabe luecke" type="text"> an den Hinterbeinen.
+      Aus den <input class="eingabe luecke" type="text"> am Hinterleib kommt Wachs.
+      Die <input class="eingabe luecke" type="text"> in der Brust bewegen die Flügel.
+      Mit dem <input class="eingabe luecke" type="text"> verteidigt die Biene ihr Volk.
+    </p>
+    <p class="hinweis">Wörter zur Auswahl: Rüssel · Honigmagen · Pollenkörbchen · Wachsdrüsen · Flugmuskeln · Stachel · Herz · Fühler</p>
+  </div>
+  {{ rand() }}
+</section>
+
+<!-- ===== Forscherstation 2: der Film ===== -->
+<div class="medium" data-medium="film">
+  <div class="medium-kopf"><h2>🎭 Film: Der Bienenstaat (3 Minuten)</h2><span class="medium-stand" aria-live="polite"></span></div>
+  <div class="medium-rahmen">
+    <iframe src="{{ url_for('static', filename='medien/Der_Bienenstaat.html') }}" title="Film: Der Bienenstaat" loading="lazy" allow="fullscreen; autoplay"></iframe>
+  </div>
+  <p class="medium-hinweis">Sieh dir den Film einmal ganz an. Danach helfen dir die Knöpfe in den Aufgaben, die passende Stelle wiederzufinden.
+    Mit der Taste U schaltest du die Untertitel ein.</p>
+</div>
+
+<!-- ===== Aufgabe 3 ===== -->
+<section class="aufgabe" data-aufgabe="3">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">3</span> Was ist ein Insektenstaat?</h2>
+    <p><strong>Kreuze</strong> an, welche Aussagen stimmen.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":2},{"mw":"spielen"}]'>🎭 Film: Szene 2 ansehen</button>
+    </div>
+    <table class="ab">
+      <tr><th>Aussage</th><th>stimmt</th></tr>
+      <tr><td>Viele Tiere einer Art wohnen zusammen in einem Nest.</td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>Jede Biene im Volk legt Eier.</td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>Nur die Königin legt Eier.</td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>Alle Bienen machen dieselbe Arbeit.</td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>Die Bienen teilen sich die Arbeit.</td><td class="mitte"><input type="checkbox"></td></tr>
+    </table>
+  </div>
+  {{ rand() }}
+</section>
+
+<!-- ===== Aufgabe 4 ===== -->
+<section class="aufgabe" data-aufgabe="4">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">4</span> Königin, Arbeiterin oder Drohn?</h2>
+    <p><strong>Ordne</strong> zu: <strong>Kreuze</strong> in jeder Zeile an, zu wem das Merkmal passt.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":3},{"mw":"spielen"}]'>🎭 Szene 3: die Königin</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":4},{"mw":"spielen"}]'>🎭 Szene 4: die Drohnen</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":5},{"mw":"spielen"}]'>🎭 Szene 5: die Arbeiterin</button>
+    </div>
+    <table class="ab">
+      <tr><th>Merkmal</th><th>Königin</th><th>Arbeiterin</th><th>Drohn</th></tr>
+      <tr><td>legt Eier</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>ist die größte Biene im Volk</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>lebt mehrere Jahre</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>ist männlich</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>hat riesige Augen, aber keinen Stachel</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>sammelt Nektar und Pollen</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+      <tr><td>hat Wachsdrüsen und Pollenkörbchen</td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td><td class="mitte"><input type="checkbox"></td></tr>
+    </table>
+  </div>
+  {{ rand() }}
+</section>
+
+<!-- ===== Aufgabe 5 ===== -->
+<section class="aufgabe" data-aufgabe="5">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">5</span> Wer überlebt den Winter?</h2>
+    <p><strong>Vervollständige</strong> den Text.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":6},{"mw":"spielen"}]'>🎭 Szene 6: die Sommerbiene</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":7},{"mw":"spielen"}]'>🎭 Szene 7: der Winter</button>
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":8},{"mw":"spielen"}]'>🎭 Szene 8: Hummeln und Wespen</button>
+    </div>
+    <p style="line-height:2.3">
+      Eine Sommerbiene lebt nur etwa <input class="eingabe luecke" type="text"> Wochen.
+      Im Herbst schlüpfen <input class="eingabe luecke" type="text">. Sie leben mehrere Monate.
+      Das ganze Bienenvolk überwintert als <input class="eingabe luecke" type="text"> im Stock
+      und lebt vom <input class="eingabe luecke" type="text">.
+      Bei Hummeln und Wespen stirbt das Volk im Herbst.
+      Nur junge <input class="eingabe luecke" type="text"> überwintern in einem Versteck.
+    </p>
+    <p class="hinweis">Wörter zur Auswahl: sechs · zwei · Winterbienen · Drohnen · Traube · Honigvorrat · Königinnen</p>
+  </div>
+  {{ rand() }}
+</section>
+
+<!-- ===== Aufgabe 6 ===== -->
+<section class="aufgabe" data-aufgabe="6">
+  <div class="aufgabe-inhalt">
+    <h2><span class="nr">6</span> Warum ein Nutztier?</h2>
+    <p>Die Honigbiene ist ein Nutztier, die Hummel nicht. <strong>Erkläre</strong> den Unterschied.
+       Benutze die Wörter <em>überwintern</em>, <em>Honigvorrat</em> und <em>Imker</em>.</p>
+    <div class="medium-knoepfe">
+      <button type="button" class="medium-knopf" data-medium-ziel="film" data-befehle='[{"mw":"kapitel","n":9},{"mw":"spielen"}]'>🎭 Film: Szene 9 ansehen</button>
+    </div>
+    <textarea class="eingabe freitext" rows="5"></textarea>
+  </div>
+  {{ rand() }}
+</section>
+<script src="{{ url_for('static', filename='js/medien.js') }}" defer></script>
