@@ -1,0 +1,168 @@
+{
+  "dauer": 65,
+  "vorhangAuf": [
+    0.2,
+    2.9
+  ],
+  "titel": [
+    0.9,
+    3.1
+  ],
+  "vorhangZu": [
+    60.4,
+    64.6
+  ],
+  "tafel1": [
+    3.6,
+    6.4
+  ],
+  "tafel2": [
+    6.6,
+    8.0
+  ],
+  "aufklappen": [
+    8.4,
+    9.6
+  ],
+  "zoom": [
+    10.5,
+    13.5
+  ],
+  "haeuser": 13.0,
+  "gehen": [
+    26,
+    33
+  ],
+  "spot": [
+    33.5,
+    38
+  ],
+  "linie": [
+    38.5,
+    40.5
+  ],
+  "karten": 48,
+  "kalender": [
+    51,
+    55
+  ],
+  "blick": 56,
+  "musik": [
+    {
+      "a": 0.6,
+      "e": 20,
+      "stimmung": "neugierig"
+    },
+    {
+      "a": 20,
+      "e": 45,
+      "stimmung": "heiter"
+    },
+    {
+      "a": 45,
+      "e": 57,
+      "stimmung": "nachdenklich"
+    }
+  ],
+  "sfx": [
+    {
+      "typ": "wachsmal",
+      "t": 3.6,
+      "dauer": 2.8,
+      "pan": 0.3
+    },
+    {
+      "typ": "wachsmal",
+      "t": 6.6,
+      "dauer": 1.4,
+      "pan": 0.4
+    },
+    {
+      "typ": "papier",
+      "t": 8.4,
+      "dauer": 1.2
+    },
+    {
+      "typ": "glocke",
+      "t": 9.5,
+      "ton": 1174.7
+    },
+    {
+      "typ": "pop",
+      "t": 13.0
+    },
+    {
+      "typ": "pop",
+      "t": 13.25
+    },
+    {
+      "typ": "pop",
+      "t": 13.5
+    },
+    {
+      "typ": "pop",
+      "t": 13.75
+    },
+    {
+      "typ": "pop",
+      "t": 14.0
+    },
+    {
+      "typ": "voegel",
+      "t": 14,
+      "dauer": 28,
+      "gain": 0.6
+    },
+    {
+      "typ": "schritte",
+      "t": 26,
+      "anzahl": 12,
+      "abstand": 0.55,
+      "pan": [
+        -0.6,
+        0.3
+      ]
+    },
+    {
+      "typ": "glocke",
+      "t": 34,
+      "ton": 1174.7
+    },
+    {
+      "typ": "wachsmal",
+      "t": 38.5,
+      "dauer": 2.0
+    },
+    {
+      "typ": "glocke",
+      "t": 40.6
+    },
+    {
+      "typ": "pop",
+      "t": 48.0
+    },
+    {
+      "typ": "pop",
+      "t": 48.4
+    },
+    {
+      "typ": "pop",
+      "t": 48.8
+    },
+    {
+      "typ": "wachsmal",
+      "t": 49.4,
+      "dauer": 1.6
+    },
+    {
+      "typ": "blaettern",
+      "t": 51,
+      "dauer": 4
+    },
+    {
+      "typ": "uhr",
+      "t": 51,
+      "dauer": 5
+    }
+  ]
+}

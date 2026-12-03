@@ -1,0 +1,85 @@
+{
+  "titel": "Der Bienenstaat",
+  "kurztitel": "Bienenstaat",
+  "datei": "Der_Bienenstaat",
+  "stimme": "de-DE-SeraphinaMultilingualNeural",
+  "tempo": "-4%",
+  "pause": 480,
+  "aussprache": {
+    "Larve": "Larfe"
+  },
+  "szenen": [
+    {
+      "id": 1,
+      "start": 0,
+      "ende": 20,
+      "sprechBeginn": 3.2,
+      "titel": "Ein Staat aus Insekten",
+      "text": "Eine Honigbiene lebt nie allein. Tausende Bienen leben zusammen in einem Volk. Man nennt das einen Insektenstaat. Wie funktioniert so ein Staat?"
+    },
+    {
+      "id": 2,
+      "start": 20,
+      "ende": 40,
+      "sprechBeginn": 1.5,
+      "titel": "Drei Merkmale eines Staats",
+      "text": "Ein Insektenstaat hat drei Merkmale. Viele Tiere einer Art wohnen zusammen in einem Nest. Nur die Königin legt Eier. Und alle anderen teilen sich die Arbeit."
+    },
+    {
+      "id": 3,
+      "start": 40,
+      "ende": 60,
+      "sprechBeginn": 1.5,
+      "titel": "Die Königin",
+      "text": "Die Königin ist die größte Biene im Volk. Als Larve bekam sie nur einen besonderen Futtersaft. Sie lebt mehrere Jahre. Ihr Duft zeigt allen Bienen: Wir gehören zusammen."
+    },
+    {
+      "id": 4,
+      "start": 60,
+      "ende": 80,
+      "sprechBeginn": 1.2,
+      "titel": "Die Drohnen",
+      "text": "Drohnen sind die männlichen Bienen. Sie haben riesige Augen, aber keinen Stachel. Sie sammeln kein Futter. Ihre Aufgabe ist die Paarung mit einer jungen Königin. Im Spätsommer werfen die Arbeiterinnen sie hinaus."
+    },
+    {
+      "id": 5,
+      "start": 80,
+      "ende": 100,
+      "sprechBeginn": 1.3,
+      "titel": "Der Werkzeugkasten der Arbeiterin",
+      "text": "Arbeiterinnen sind Weibchen, legen aber normalerweise keine Eier. Ihr Körper ist ein Werkzeugkasten: Wachsdrüsen am Hinterleib, ein Honigmagen, Pollenkörbchen an den Hinterbeinen und ein Stachel."
+    },
+    {
+      "id": 6,
+      "start": 100,
+      "ende": 120,
+      "sprechBeginn": 1.5,
+      "titel": "Das kurze Leben einer Sommerbiene",
+      "text": "Eine Sommerbiene lebt nur etwa sechs Wochen. In den ersten drei Wochen arbeitet sie im Stock. Danach fliegt sie als Sammlerin aus, bis ihre Flügel abgenutzt sind."
+    },
+    {
+      "id": 7,
+      "start": 120,
+      "ende": 140,
+      "sprechBeginn": 1.5,
+      "titel": "Das Bienenvolk im Winter",
+      "text": "Im Herbst schlüpfen Winterbienen. Sie leben mehrere Monate lang. Das ganze Volk überwintert als Traube im Stock. Es lebt vom Honigvorrat bis zum Frühling."
+    },
+    {
+      "id": 8,
+      "start": 140,
+      "ende": 160,
+      "sprechBeginn": 1.5,
+      "titel": "Hummeln und Wespen",
+      "text": "Auch Hummeln und Wespen bilden Staaten, aber nur für einen Sommer. Im Herbst stirbt ihr Volk. Nur junge Königinnen überwintern in einem Versteck. Im Frühling gründet jede einen neuen Staat."
+    },
+    {
+      "id": 9,
+      "start": 160,
+      "ende": 180,
+      "sprechBeginn": 1.5,
+      "titel": "Warum die Honigbiene ein Nutztier ist",
+      "text": "Anders als Hummeln und Wespen überwintert das ganze Bienenvolk. Dafür legt es große Honigvorräte an. Einen Teil davon erntet der Imker. Darum ist die Honigbiene ein wichtiges Nutztier."
+    }
+  ]
+}
