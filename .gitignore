@@ -43,3 +43,7 @@ Thumbs.db
 /papiertheater/*.mp4
 /papiertheater/assets/soundtrack.wav
 /papiertheater/build/artifact.html
+
+# Einfaches AB: das 3D-Modell wird mit npm run build:einfach gebaut (die GLBs liegen versioniert in public/models)
+/einfaches-ab/static/medien/bienenmodell/
+/einfaches-ab/data/
